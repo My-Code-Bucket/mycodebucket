@@ -2,17 +2,17 @@
 # Wird beim Start der XFCE-Sitzung aufgerufen. Startet das Spiel und
 # startet es nach Beenden/Absturz neu, solange AUTOSTART=1 ist.
 set -u
-. /etc/3dxchat.env
+. /etc/match3d.env
 
 [ "${AUTOSTART:-0}" = "1" ] || exit 0
 sleep 10   # Desktop fertig hochfahren lassen
 
 while :; do
-  . /etc/3dxchat.env
+  . /etc/match3d.env
   [ "${AUTOSTART:-0}" = "1" ] || exit 0
-  3dxchat-start
+  match3d-start
   rc=$?
   [ "$rc" -eq 2 ] && exit 0   # Spiel noch nicht installiert
-  echo "$(date '+%F %T') Spiel beendet (rc=$rc), Neustart in ${RESTART_DELAY:-30}s" >> /config/3dxchat.log
+  echo "$(date '+%F %T') Spiel beendet (rc=$rc), Neustart in ${RESTART_DELAY:-30}s" >> /config/match3d.log
   sleep "${RESTART_DELAY:-30}"
 done

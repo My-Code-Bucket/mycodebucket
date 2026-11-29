@@ -1,6 +1,6 @@
 #!/usr/bin/env bash
 # Diagnose: prüft Seitengröße, Box64, Wine, OpenGL und Vulkan.
-. /etc/3dxchat.env
+. /etc/match3d.env
 echo "== Architektur / Seitengröße (muss 4096 sein)"; uname -m; getconf PAGESIZE
 echo "== Box64";   box64 --version 2>&1 | head -n2
 echo "== Wine";    wine --version 2>&1 | tail -n1
