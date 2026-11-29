@@ -1,0 +1,8 @@
+#!/usr/bin/env bash
+# Diagnose: prüft Seitengröße, Box64, Wine, OpenGL und Vulkan.
+. /etc/3dxchat.env
+echo "== Architektur / Seitengröße (muss 4096 sein)"; uname -m; getconf PAGESIZE
+echo "== Box64";   box64 --version 2>&1 | head -n2
+echo "== Wine";    wine --version 2>&1 | tail -n1
+echo "== OpenGL";  glxinfo -B 2>&1 | grep -E 'renderer|core profile version' || echo "glxinfo fehlgeschlagen"
+echo "== Vulkan";  vulkaninfo --summary 2>&1 | grep -E 'deviceName|apiVersion' | head -n4 || echo "vulkaninfo fehlgeschlagen"

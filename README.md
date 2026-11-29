@@ -8,6 +8,8 @@ Each tool lives in its own subfolder.
 
 - [uvchat](/home/ubuntu/uvchat/uvchat)
   - desktop helper for Utherverse chat OCR and translation
+- [3dxchat-desktop](3dxchat-desktop/)
+  - ARM64 Selkies web desktop running 3DXChat via Box64 + Wine (software DirectX)
 
 See also:
 

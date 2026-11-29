@@ -1,0 +1,29 @@
+services:
+  3dxchat-desktop:
+    build:
+      context: .
+      args:
+        BOX64_VERSION: v0.4.4
+        WINE_VERSION: "11.0"
+        DXVK_VERSION: 2.7.1
+    image: 3dxchat-desktop:local
+    container_name: 3dxchat-desktop
+    platform: linux/arm64
+    environment:
+      - PUID=1000
+      - PGID=1000
+      - TZ=Europe/Berlin
+      # Login für den Browser-Desktop (Basic Auth von Selkies)
+      - CUSTOM_USER=${DESKTOP_USER:-abc}
+      - PASSWORD=${DESKTOP_PASSWORD:?DESKTOP_PASSWORD in .env setzen}
+    volumes:
+      # Home des Desktop-Users: Wine-Prefix, Spiel, Login, Logs, 3dxchat.conf
+      - ./config:/config
+    ports:
+      # Nur lokal erreichbar -> Zugriff per SSH-Tunnel (siehe README)
+      - 127.0.0.1:3000:3000
+      - 127.0.0.1:3001:3001
+    shm_size: 2gb
+    security_opt:
+      - seccomp:unconfined   # von linuxserver/webtop empfohlen; hilft Box64/Wine
+    restart: unless-stopped

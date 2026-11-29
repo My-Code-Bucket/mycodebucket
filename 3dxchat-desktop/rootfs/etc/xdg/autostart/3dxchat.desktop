@@ -1,0 +1,6 @@
+[Desktop Entry]
+Type=Application
+Name=3DXChat Autostart
+Exec=/usr/local/bin/3dxchat-autostart
+Terminal=false
+X-GNOME-Autostart-enabled=true

@@ -10,6 +10,12 @@ This repository is meant to hold multiple small standalone tools.
 - purpose: OCR-based Utherverse chat companion window
 - status: MVP
 
+## `3dxchat-desktop`
+
+- path: [`3dxchat-desktop/`](3dxchat-desktop/)
+- purpose: Selkies browser desktop for ARM64 (OCI Ampere) running 3DXChat via Box64 + Wine with Mesa software rendering
+- status: experimental, untested on ARM hardware
+
 ## Adding A New Tool
 
 Use one subfolder per tool.
