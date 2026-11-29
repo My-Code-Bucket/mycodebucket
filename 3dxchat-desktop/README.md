@@ -50,7 +50,8 @@ cd mycodebucket/3dxchat-desktop
 ```bash
 cp .env.example .env
 ```
-In `.env` ein eigenes Passwort setzen, dann bauen und starten (der erste
+In `.env` ein eigenes Passwort setzen (und bei Bedarf `DESKTOP_HTTP_PORT` /
+`DESKTOP_HTTPS_PORT`, falls 3000/3001 schon belegt sind), dann bauen und starten (der erste
 Build dauert einige Minuten, Box64 wird kompiliert):
 ```bash
 docker compose up -d --build
@@ -61,7 +62,7 @@ docker compose up -d --build
 Die Ports sind absichtlich nur auf `127.0.0.1` der Instanz offen. Auf deinem
 eigenen Rechner:
 ```bash
-ssh -L 3001:localhost:3001 ubuntu@<IP-der-Instanz>
+ssh -L 3001:localhost:<DESKTOP_HTTPS_PORT> ubuntu@<IP-der-Instanz>
 ```
 Dann im Browser `https://localhost:3001` öffnen (Zertifikatswarnung
 bestätigen) und mit `DESKTOP_USER` / `DESKTOP_PASSWORD` anmelden.

@@ -21,8 +21,8 @@ services:
       - ./config:/config
     ports:
       # Nur lokal erreichbar -> Zugriff per SSH-Tunnel (siehe README)
-      - 127.0.0.1:3000:3000
-      - 127.0.0.1:3001:3001
+      - 127.0.0.1:${DESKTOP_HTTP_PORT:-3000}:3000
+      - 127.0.0.1:${DESKTOP_HTTPS_PORT:-3001}:3001
     shm_size: 2gb
     security_opt:
       - seccomp:unconfined   # von linuxserver/webtop empfohlen; hilft Box64/Wine
