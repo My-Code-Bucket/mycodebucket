@@ -4,7 +4,7 @@ services:
       context: .
       args:
         BOX64_VERSION: v0.4.4
-        WINE_VERSION: "11.0"
+        WINE_VERSION: "11.22"
         DXVK_VERSION: 2.7.1
     image: match3d-desktop:local
     container_name: match3d-desktop

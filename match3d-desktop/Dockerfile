@@ -23,7 +23,7 @@ RUN git clone --depth 1 --branch "${BOX64_VERSION}" https://github.com/ptitSeb/b
 
 # --- Stufe 2: Desktop-Image ---------------------------------------------------
 FROM ${BASE_IMAGE}
-ARG WINE_VERSION=11.0
+ARG WINE_VERSION=11.22
 ARG DXVK_VERSION=2.7.1
 
 # Laufzeit-Bibliotheken (ARM64-nativ; Box64 "wrapped" sie für Wine).

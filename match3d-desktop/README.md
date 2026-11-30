@@ -15,7 +15,7 @@ OCI Ampere-A1-Instanz, der den Windows-Client **Match3D Reborn** (3DXChat)
 |---|---|
 | Desktop im Browser | Selkies (`lscr.io/linuxserver/webtop:ubuntu-xfce`) |
 | x86_64 → ARM64 | Box64 (aus Quellcode gebaut) |
-| Windows-API | Wine 11.0, WoW64-Build (Kron4ek) |
+| Windows-API | Wine 11.22 (Entwicklerversion), WoW64-Build (Kron4ek) |
 | DirectX → OpenGL | WineD3D (Standard) |
 | DirectX → Vulkan | DXVK (optional, `dxvk-install`) |
 | Rendering | Mesa llvmpipe / lavapipe |
@@ -133,6 +133,8 @@ in `config/match3d.conf`.
 - Abstürze der Desktop-Sitzung: `sudo tail -n 50 config/xfce4-session.log`
   (das eigene `startwm.sh` räumt Reste abgestürzter Sitzungen auf, damit der
   X-Server nicht mit "Maximum number of clients reached" vollläuft)
+- Wine 11.22 statt 11.0: erst ab 11.22 kann `NCryptImportKey` Schlüssel mit
+  Parametern importieren (sonst `CryptographicException 0x80090029` im Launcher).
 - Wine kann hier nur **64-Bit**-Windows-Programme ausführen; `syswow64` bleibt
   leer, weil Box64 den 32-Bit-Modus von Wine nicht unterstützt.
 
