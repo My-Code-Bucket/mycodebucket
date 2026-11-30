@@ -8,6 +8,8 @@ Each tool lives in its own subfolder.
 
 - [uvchat](/home/ubuntu/uvchat/uvchat)
   - desktop helper for Utherverse chat OCR and translation
+- [server-guard](server-guard/)
+  - intrusion detection for the servers (SSH logins, miners, ports, privileged containers), alerts by mail
 - [match3d-desktop](match3d-desktop/)
   - ARM64 Selkies web desktop running Match3D Reborn (3DXChat) via Box64 + Wine (software DirectX)
 

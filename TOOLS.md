@@ -16,6 +16,12 @@ This repository is meant to hold multiple small standalone tools.
 - purpose: Selkies browser desktop for ARM64 (OCI Ampere) running Match3D Reborn (3DXChat) via Box64 + Wine with Mesa software rendering
 - status: experimental, untested on ARM hardware
 
+## `server-guard`
+
+- path: [`server-guard/`](server-guard/)
+- purpose: periodic intrusion checks on the Ubuntu servers with mail alerts via msmtp
+- status: tested in a simulated attack, not yet deployed
+
 ## Adding A New Tool
 
 Use one subfolder per tool.
