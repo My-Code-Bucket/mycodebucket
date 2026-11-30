@@ -120,7 +120,8 @@ sudo find config/.wine/drive_c/users -name Player.log
 ## Dauerbetrieb
 
 Mit `AUTOSTART=1` (Standard) startet das Spiel beim Desktop-Start und nach
-Absturz/Beenden nach `RESTART_DELAY` Sekunden neu. Der Container startet per
+Absturz/Beenden nach `RESTART_DELAY` Sekunden neu. Nach 5 Abbrüchen in Folge,
+die jeweils kürzer als 2 Minuten waren, gibt der Autostart auf. Der Container startet per
 `restart: unless-stopped` nach einem Reboot mit. Abschalten: `AUTOSTART=0`
 in `config/match3d.conf`.
 
@@ -129,5 +130,10 @@ in `config/match3d.conf`.
 - Mehr Wine-Ausgaben: `WINEDEBUG=err+all,fixme-all` vor `match3d-start`
 - Mehr Box64-Ausgaben: `BOX64_LOG=1` vor `match3d-start`
 - Container-Logs: `docker compose logs -f`
+- Abstürze der Desktop-Sitzung: `sudo tail -n 50 config/xfce4-session.log`
+  (das eigene `startwm.sh` räumt Reste abgestürzter Sitzungen auf, damit der
+  X-Server nicht mit "Maximum number of clients reached" vollläuft)
+- Wine kann hier nur **64-Bit**-Windows-Programme ausführen; `syswow64` bleibt
+  leer, weil Box64 den 32-Bit-Modus von Wine nicht unterstützt.
 
 `config/` und `.env` sind in `.gitignore` – dort liegen Login-Daten.

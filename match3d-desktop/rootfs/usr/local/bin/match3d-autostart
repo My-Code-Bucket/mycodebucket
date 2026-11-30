@@ -1,18 +1,30 @@
 #!/usr/bin/env bash
-# Wird beim Start der XFCE-Sitzung aufgerufen. Startet das Spiel und
-# startet es nach Beenden/Absturz neu, solange AUTOSTART=1 ist.
+# Wird beim Start der XFCE-Sitzung aufgerufen. Startet das Spiel und nach
+# Beenden/Absturz neu, solange AUTOSTART=1 ist. Bricht nach mehreren schnellen
+# Fehlstarts hintereinander ab, damit sich keine Prozesse anhäufen.
 set -u
 . /etc/match3d.env
+
+LOG=/config/match3d.log
+MAX_FAST_FAILS=5      # so viele Abbrüche < 120 s hintereinander -> aufgeben
 
 [ "${AUTOSTART:-0}" = "1" ] || exit 0
 sleep 10   # Desktop fertig hochfahren lassen
 
+fails=0
 while :; do
   . /etc/match3d.env
   [ "${AUTOSTART:-0}" = "1" ] || exit 0
+  start=$(date +%s)
   match3d-start
   rc=$?
-  [ "$rc" -eq 2 ] && exit 0   # Spiel noch nicht installiert
-  echo "$(date '+%F %T') Spiel beendet (rc=$rc), Neustart in ${RESTART_DELAY:-30}s" >> /config/match3d.log
+  [ "$rc" -eq 2 ] && exit 0   # Spiel nicht gefunden
+  wineserver -k 2>/dev/null   # Reste beenden
+  if [ $(( $(date +%s) - start )) -lt 120 ]; then fails=$((fails + 1)); else fails=0; fi
+  if [ "$fails" -ge "$MAX_FAST_FAILS" ]; then
+    echo "$(date '+%F %T') $fails Fehlstarts in Folge - Autostart gestoppt" >> "$LOG"
+    exit 1
+  fi
+  echo "$(date '+%F %T') Spiel beendet (rc=$rc), Neustart in ${RESTART_DELAY:-30}s" >> "$LOG"
   sleep "${RESTART_DELAY:-30}"
 done
