@@ -23,7 +23,10 @@ RUN git clone --depth 1 --branch "${BOX64_VERSION}" https://github.com/ptitSeb/b
 
 # --- Stufe 2: Desktop-Image ---------------------------------------------------
 FROM ${BASE_IMAGE}
-ARG WINE_VERSION=11.22
+ARG WINE_VERSION=11.0
+# ncrypt.dll aus dieser Version übernehmen (Fix für NCryptImportKey mit Parametern;
+# Wine 11.0 liefert dort NTE_NOT_SUPPORTED 0x80090029). Leer = nicht ersetzen.
+ARG NCRYPT_WINE_VERSION=11.22
 ARG DXVK_VERSION=2.7.1
 
 # Laufzeit-Bibliotheken (ARM64-nativ; Box64 "wrapped" sie für Wine).
@@ -46,7 +49,15 @@ RUN curl -fsSL -o /tmp/wine.tar.xz \
       "https://github.com/Kron4ek/Wine-Builds/releases/download/${WINE_VERSION}/wine-${WINE_VERSION}-amd64-wow64.tar.xz" \
  && mkdir -p /opt/wine \
  && tar -xJf /tmp/wine.tar.xz -C /opt/wine --strip-components=1 \
- && rm /tmp/wine.tar.xz
+ && rm /tmp/wine.tar.xz \
+ && if [ -n "${NCRYPT_WINE_VERSION}" ]; then \
+      curl -fsSL -o /tmp/wine-n.tar.xz \
+        "https://github.com/Kron4ek/Wine-Builds/releases/download/${NCRYPT_WINE_VERSION}/wine-${NCRYPT_WINE_VERSION}-amd64-wow64.tar.xz" \
+      && mkdir -p /tmp/wn \
+      && tar -xJf /tmp/wine-n.tar.xz -C /tmp/wn --strip-components=1 --wildcards '*/lib/wine/x86_64-windows/ncrypt.dll' \
+      && cp /tmp/wn/lib/wine/x86_64-windows/ncrypt.dll /opt/wine/lib/wine/x86_64-windows/ncrypt.dll \
+      && rm -rf /tmp/wn /tmp/wine-n.tar.xz; \
+    fi
 
 # DXVK (optional, DirectX 9-11 -> Vulkan/lavapipe; Aktivierung per dxvk-install)
 RUN curl -fsSL -o /tmp/dxvk.tar.gz \
