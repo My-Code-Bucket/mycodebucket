@@ -74,7 +74,11 @@ RUN for b in wine wineserver; do \
       printf '#!/bin/sh\nexec box64 /opt/wine/bin/%s "$@"\n' "$b" > "/usr/local/bin/$b"; \
     done \
  && ln -sf /usr/local/bin/wine /usr/local/bin/wine64 \
- && chmod 755 /usr/local/bin/*
+ && chmod 755 /usr/local/bin/* \
+ && if [ -x /usr/bin/bwrap ]; then \
+      dpkg-divert --local --rename --divert /usr/bin/bwrap.real --add /usr/bin/bwrap \
+      && install -m 755 /usr/local/lib/match3d/bwrap-fallback /usr/bin/bwrap; \
+    fi
 
 ENV WINEPREFIX=/config/.wine \
     WINEDEBUG=-all \

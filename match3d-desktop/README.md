@@ -137,6 +137,9 @@ in `config/match3d.conf`.
   mit Parametern importieren (sonst `CryptographicException 0x80090029` im
   Launcher). Wine 11.22 komplett läuft unter Box64 nicht (Assertion in
   `virtual.c: set_mem_area_state`).
+- Icons/Bilder: Ubuntu 26.04 lädt sie über glycin in einer `bwrap`-Sandbox.
+  Scheitert `bwrap` im Container, startet ein Fallback (`/usr/bin/bwrap`) den
+  Lader ohne Sandbox – sonst stürzen GTK/libwnck und damit die Sitzung ab.
 - Wine kann hier nur **64-Bit**-Windows-Programme ausführen; `syswow64` bleibt
   leer, weil Box64 den 32-Bit-Modus von Wine nicht unterstützt.
 

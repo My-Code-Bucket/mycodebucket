@@ -1,0 +1,42 @@
+#!/bin/bash
+# Ersetzt /usr/bin/bwrap (Original: /usr/bin/bwrap.real).
+#
+# Ab Ubuntu 26.04 lädt gdk-pixbuf Bilder/Icons über glycin, das jeden Lader in
+# einer bwrap-Sandbox startet. Wo bwrap im Container scheitert ("Failed to make
+# / slave: Permission denied"), lädt kein Icon; GTK/libwnck brechen ab und
+# reißen xfce4-session mit.
+#
+# Funktioniert das echte bwrap, wird es benutzt. Sonst wird der Lader (erstes
+# Argument nach den bwrap-Optionen) ohne Sandbox gestartet; --setenv wird
+# übernommen.
+PATH=/usr/sbin:/usr/bin:/sbin:/bin
+REAL=/usr/bin/bwrap.real
+FLAG=/tmp/.bwrap-works
+
+if [ ! -s "$FLAG" ]; then
+  if "$REAL" --unshare-all --ro-bind / / true >/dev/null 2>&1; then
+    echo 1 > "$FLAG" 2>/dev/null
+  else
+    echo 0 > "$FLAG" 2>/dev/null
+  fi
+fi
+read -r works < "$FLAG" 2>/dev/null
+if [ "${works:-0}" = "1" ]; then
+  exec "$REAL" "$@"
+fi
+
+# bwrap-Optionen überspringen; das erste Nicht-Options-Argument ist das
+# Programm, alles danach sind dessen eigene Argumente.
+while [ $# -gt 0 ]; do
+  case "$1" in
+    --) shift; break ;;
+    --setenv) export "$2=$3"; shift 3 ;;
+    --ro-bind|--ro-bind-try|--bind|--bind-try|--dev-bind|--dev-bind-try|--symlink|--file|--bind-data|--ro-bind-data|--chmod) shift 3 ;;
+    --chdir|--dev|--tmpfs|--seccomp|--add-seccomp-fd|--proc|--unsetenv|--dir|--mqueue|--remount-ro|--lock-file|--sync-fd|--block-fd|--info-fd|--json-status-fd|--userns-block-fd|--uid|--gid|--hostname|--cap-add|--cap-drop|--exec-label|--file-label|--perms|--size|--userns|--userns2|--pidns|--argv0) shift 2 ;;
+    --*) shift ;;
+    *) break ;;
+  esac
+done
+[ $# -gt 0 ] || exit 1
+cd / || exit 1
+exec "$@"
