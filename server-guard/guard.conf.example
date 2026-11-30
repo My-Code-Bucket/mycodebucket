@@ -4,13 +4,13 @@
 MAIL_TO="mycodebucket@gmail.com"
 # Absender (leer = wie in msmtprc "from")
 MAIL_FROM=""
-# Name des Servers im Betreff
-HOST_LABEL="bigslut"
+# Name des Servers im Betreff (Standard: Hostname)
+#HOST_LABEL="bigslut"
 
 # Von wo SSH-Logins erlaubt sind: IPs oder Hostnamen (werden bei jedem Lauf
 # neu aufgelöst, DuckDNS-Namen funktionieren also auch bei wechselnder IP).
 # Alles andere löst eine Warnung aus.
-SSH_ALLOWED_SOURCES="127.0.0.1 ::1 141.147.3.23 152.70.17.51 appbucket.duckdns.org bigslut.duckdns.org 130.180.44.89"
+SSH_ALLOWED_SOURCES="127.0.0.1 ::1 141.147.3.23 152.70.17.51 appbucket.duckdns.org bigslut.duckdns.org lilbitch.duckdns.org 130.180.44.89"
 
 # Prozesse, die länger als 5 Minuten mehr als so viel % CPU brauchen, melden …
 CPU_ALERT_PERCENT=80
