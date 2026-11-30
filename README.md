@@ -8,6 +8,8 @@ Each tool lives in its own subfolder.
 
 - [uvchat](/home/ubuntu/uvchat/uvchat)
   - desktop helper for Utherverse chat OCR and translation
+- [ssh-access](ssh-access/)
+  - central SSH public key list for bigslut, appbucket and lilbitch plus install script
 - [server-guard](server-guard/)
   - intrusion detection for the servers (SSH logins, miners, ports, privileged containers), alerts by mail
 - [match3d-desktop](match3d-desktop/)

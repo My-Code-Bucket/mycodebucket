@@ -1,0 +1,20 @@
+# Zentrale SSH-Schlüsselliste für bigslut, appbucket und lilbitch (Benutzer ubuntu).
+# Eingespielt mit:  ./install-keys.sh <eigener-hostname>
+# Zeilen mit "@<eigener-hostname>-" im Kommentar werden auf dem jeweiligen
+# Rechner weggelassen (kein Zugang auf sich selbst).
+#
+# Öffentliche Schlüssel sind nicht geheim. Private Schlüssel nie ins Repo!
+
+# Windows-PC (Passphrase-geschützt, wechselnde Heim-IP -> keine IP-Bindung)
+ssh-ed25519 AAAAC3NzaC1lZDI1NTE5AAAAIBxNVx/xhmCFq6mcI31BZ4QkbI8BXKi08Zg5bUOhr+xE r00t-pc-2026-11
+
+# bigslut – nur von seiner festen IP
+from="141.147.3.23" ssh-ed25519 AAAAC3NzaC1lZDI1NTE5AAAAILyjUgrA7Un2/2E9pJpdpCjK5Ur+5FdreGoIXqn88AzN ubuntu@bigslut-2026-11
+
+# appbucket – nur von seiner festen IP
+# TODO: Schlüssel von appbucket eintragen
+# from="152.70.17.51" ssh-ed25519 AAAA... ubuntu@appbucket-2026-11
+
+# lilbitch (Passphrase-geschützt, DuckDNS mit wechselnder IP -> keine IP-Bindung)
+# TODO: Schlüssel von lilbitch eintragen
+# ssh-ed25519 AAAA... ubuntu@lilbitch-2026-11
