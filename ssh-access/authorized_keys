@@ -12,9 +12,7 @@ ssh-ed25519 AAAAC3NzaC1lZDI1NTE5AAAAIBxNVx/xhmCFq6mcI31BZ4QkbI8BXKi08Zg5bUOhr+xE
 from="141.147.3.23" ssh-ed25519 AAAAC3NzaC1lZDI1NTE5AAAAILyjUgrA7Un2/2E9pJpdpCjK5Ur+5FdreGoIXqn88AzN ubuntu@bigslut-2026-11
 
 # appbucket – nur von seiner festen IP
-# TODO: Schlüssel AUF appbucket erzeugen und hier eintragen
-# from="152.70.17.51" ssh-ed25519 AAAA... ubuntu@appbucket-2026-11
+from="152.70.17.51" ssh-ed25519 AAAAC3NzaC1lZDI1NTE5AAAAID5I8ceOx/5zSaf/Tls+lsAvDZ5hTeTUDLrfF9LTpxnS ubuntu@appbucket-2026-11
 
 # lilbitch (Passphrase-geschützt, DuckDNS mit wechselnder IP -> keine IP-Bindung)
-# TODO: Schlüssel AUF lilbitch erzeugen und hier eintragen
-# ssh-ed25519 AAAA... ubuntu@lilbitch-2026-11
+ssh-ed25519 AAAAC3NzaC1lZDI1NTE5AAAAIM/4UNjTOt1N5a6t/QMy1JLr0KIMA0S3GDa/0O75PVo4 ubuntu@lilbitch-2026-11
