@@ -1,7 +1,7 @@
 # /etc/server-guard/guard.conf  –  Einstellungen für server-guard
 
 # Empfänger der Warnmails
-MAIL_TO="mailbucket@gmail.com"
+MAIL_TO="mycodebucket@gmail.com"
 # Absender (leer = wie in msmtprc "from")
 MAIL_FROM=""
 # Name des Servers im Betreff

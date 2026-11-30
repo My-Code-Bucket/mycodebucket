@@ -14,8 +14,8 @@ logfile        /var/log/server-guard-mail.log
 account        gmail
 host           smtp.gmail.com
 port           587
-from           mailbucket@gmail.com
-user           mailbucket@gmail.com
+from           mycodebucket@gmail.com
+user           mycodebucket@gmail.com
 password       HIER-APP-PASSWORT-EINTRAGEN
 
 account default : gmail

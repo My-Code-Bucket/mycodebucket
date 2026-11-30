@@ -12,7 +12,7 @@ export LC_ALL=C PATH=/usr/local/sbin:/usr/local/bin:/usr/sbin:/usr/bin:/sbin:/bi
 
 CONF=${SERVER_GUARD_CONF:-/etc/server-guard/guard.conf}
 # Standardwerte (in guard.conf überschreibbar)
-MAIL_TO="mailbucket@gmail.com"
+MAIL_TO="mycodebucket@gmail.com"
 MAIL_FROM=""
 MSMTP_CONF=/etc/server-guard/msmtprc
 HOST_LABEL=$(hostname)
