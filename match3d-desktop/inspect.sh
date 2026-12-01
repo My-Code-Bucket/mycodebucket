@@ -19,7 +19,7 @@ exe="$G/Match3D Reborn.exe"
 if [ -f "$exe" ]; then
   { sudo strings -n 6 "$exe"; sudo strings -n 6 -el "$exe"; } 2>/dev/null \
     | grep -E -- '^--[a-z][a-z0-9-]{2,40}$|^MATCH3D_[A-Z0-9_]{3,40}$|^M3D_[A-Z0-9_]{3,40}$|[Ss]tall[A-Za-z]{0,30}|[Ww]indow[A-Za-z]{0,20}[Tt]imeout|[Ss]tartup[A-Za-z]{0,20}[Tt]imeout|[Ww]atchdog' \
-    | sort -u | head -80
+    | sort -u | grep -vE "^ |^\"|^,|#" | head -300
 else
   echo "Launcher-EXE nicht gefunden: $exe"
 fi
