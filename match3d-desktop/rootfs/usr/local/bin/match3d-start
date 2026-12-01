@@ -21,6 +21,10 @@ if [ -z "$exe" ] || [ ! -f "$exe" ]; then
   exit 2
 fi
 
+# Vom Launcher heruntergeladene Updates einspielen (unter Wine kann er sich
+# nicht selbst ersetzen). Fehler hier sollen den Start nicht verhindern.
+match3d-apply-update >>/config/match3d.log 2>&1 || echo "$(date '+%F %T') Update konnte nicht eingespielt werden (siehe oben)" >> /config/match3d.log
+
 cd "$(dirname "$exe")" || exit 1
 echo "$(date '+%F %T') Starte: $exe ${GAME_ARGS:-}" | tee -a /config/match3d.log
 # shellcheck disable=SC2086

@@ -117,6 +117,19 @@ Unity-Log (zeigt die Grafik-API):
 sudo find config/.wine/drive_c/users -name Player.log
 ```
 
+## Updates des Launchers
+
+Unter Wine kann sich der Launcher nicht selbst ersetzen (Fehler
+`update.target_replace` / `UnauthorizedAccessException`). `match3d-start`
+ruft deshalb vor jedem Start `match3d-apply-update` auf: Es nimmt das neueste
+heruntergeladene Update aus `.local/updates/`, prüft jede Datei gegen die
+sha256 im signierten Manifest, ersetzt sie (alte EXE bleibt als `*.old`) und
+setzt `.local/update-state.json`. Manuell:
+
+```bash
+docker exec -u abc match3d-desktop bash -c '. /etc/match3d.env; match3d-apply-update'
+```
+
 ## Dauerbetrieb
 
 Mit `AUTOSTART=1` (Standard) startet das Spiel beim Desktop-Start und nach

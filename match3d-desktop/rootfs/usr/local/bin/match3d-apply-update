@@ -1,0 +1,58 @@
+#!/usr/bin/env bash
+# Spielt ein vom Match3D-Launcher heruntergeladenes, aber nicht installiertes
+# Update ein. Unter Wine scheitert der Launcher daran, seine laufende EXE zu
+# ersetzen (Hardlink-Helper, "UnauthorizedAccess" bei update.target_replace).
+#
+# Ablauf: neuestes .local/updates/<id> mit höherer Sequenz als installiert
+# suchen -> jede Datei gegen sha256 aus dem signierten Manifest prüfen ->
+# Wine beenden -> Dateien ersetzen (alte EXE als *.old) -> update-state.json.
+set -euo pipefail
+GAME=${GAME_DIR:-/config/.wine/drive_c/Games/Match3D}
+L="$GAME/.local"
+STATE="$L/update-state.json"
+
+field() { grep -oE "\"$1\":(\"[^\"]*\"|[0-9]+)" | head -1 | sed -E 's/^"[^"]+"://; s/^"//; s/"$//'; }
+unescape() { sed 's/\\u002B/+/g; s/\\u002F/\//g; s/\\u003D/=/g; s/\\\//\//g'; }
+
+cur=$(field sequence < "$STATE" 2>/dev/null || true); cur=${cur:-0}
+best=""; best_seq=$cur; best_payload=""
+for d in "$L"/updates/*/; do
+  m="$d/manifest.signed.json"
+  [ -f "$m" ] && [ -d "$d/files" ] || continue
+  payload=$(field payload < "$m" | unescape | base64 -d 2>/dev/null) || continue
+  seq=$(field sequence <<<"$payload")
+  if [ -n "$seq" ] && [ "$seq" -gt "$best_seq" ]; then best=${d%/}; best_seq=$seq; best_payload=$payload; fi
+done
+if [ -z "$best" ]; then echo "Kein neueres Update vorhanden (installiert: Sequenz $cur)."; exit 0; fi
+
+rel=$(field releaseId <<<"$best_payload")
+mapfile -t entries < <(grep -oE '"path":"[^"]*","size":[0-9]+,"sha256":"[0-9a-fA-F]{64}"' <<<"$best_payload")
+[ "${#entries[@]}" -gt 0 ] || { echo "Manifest von $rel enthält keine lesbare Dateiliste - abgebrochen." >&2; exit 1; }
+
+# 1) alles prüfen, bevor irgendetwas geändert wird
+for e in "${entries[@]}"; do
+  p=$(field path <<<"$e" | sed 's/\\\\/\//g'); sha=$(field sha256 <<<"$e" | tr 'A-F' 'a-f')
+  case "$p" in /*|*..*) echo "Unzulässiger Pfad im Manifest: $p" >&2; exit 1 ;; esac
+  src="$best/files/$p"
+  [ -f "$src" ] || { echo "Datei fehlt im Update: $p" >&2; exit 1; }
+  [ "$(sha256sum "$src" | cut -c1-64)" = "$sha" ] || { echo "Prüfsumme stimmt nicht: $p" >&2; exit 1; }
+done
+
+echo "Spiele Update $rel (Sequenz $cur -> $best_seq) ein ..."
+wineserver -k 2>/dev/null || true
+sleep 2
+
+# 2) ersetzen (neue Datei = neue Inode, damit kein Hardlink mehr am Helper hängt)
+for e in "${entries[@]}"; do
+  p=$(field path <<<"$e" | sed 's/\\\\/\//g')
+  src="$best/files/$p"; dst="$GAME/$p"
+  mkdir -p "$(dirname "$dst")"
+  [ -f "$dst" ] && cp -p "$dst" "$dst.old"
+  cp "$src" "$dst.new" && mv -f "$dst.new" "$dst"
+  echo "  ersetzt: $p"
+done
+
+printf '{"sequence":%s,"releaseId":"%s","manifestSha256":"%s"}' \
+  "$best_seq" "$rel" "$(sha256sum "$best/manifest.signed.json" | cut -c1-64)" > "$STATE.new"
+mv -f "$STATE.new" "$STATE"
+echo "Update $rel eingespielt."
