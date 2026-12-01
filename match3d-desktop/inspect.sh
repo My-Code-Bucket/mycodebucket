@@ -23,3 +23,26 @@ if [ -f "$exe" ]; then
 else
   echo "Launcher-EXE nicht gefunden: $exe"
 fi
+
+if [ "${1:-}" = "--config" ]; then
+  echo
+  echo "== Begriffe zu Start-Zeitgrenzen in der EXE"
+  { sudo strings -n 5 "$exe"; sudo strings -n 5 -el "$exe"; } 2>/dev/null \
+    | grep -iE 'startup.?timeout|stall.?budget|restart.?budget|auto.?restart|timeout.?(ms|seconds)|startup.?deadline|wait.?window|window.?wait|stallMs|stallSeconds' \
+    | grep -v '^ ' | sort -u | head -60
+  echo
+  echo "== Einstellungsdateien (.local/*.json, Data/*.json): Schlüssel"
+  for f in "$G"/.local/*.json "$G"/Data/*.json; do
+    [ -f "$f" ] || continue
+    keys=$(sudo python3 -c 'import json,sys
+def walk(o,p=""):
+    if isinstance(o,dict):
+        for k,v in o.items(): yield from walk(v,p+"."+k if p else k)
+    elif isinstance(o,list) and o and isinstance(o[0],dict): yield from walk(o[0],p+"[]")
+    else: yield p+"="+(str(o)[:40] if not isinstance(o,str) or len(o)<32 else "***")
+try:
+    print("\n".join(walk(json.load(open(sys.argv[1])))))
+except Exception as e: print("(kein JSON:",e,")")' "$f" | head -40)
+    printf '%s\n%s\n' "-- ${f##*/Match3D/}" "$keys"
+  done
+fi
