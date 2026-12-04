@@ -11,6 +11,9 @@ ssh-ed25519 AAAAC3NzaC1lZDI1NTE5AAAAIBxNVx/xhmCFq6mcI31BZ4QkbI8BXKi08Zg5bUOhr+xE
 # Laptop (Passphrase-geschützt, wechselnde IP -> keine IP-Bindung)
 ssh-ed25519 AAAAC3NzaC1lZDI1NTE5AAAAILhGJdpi13i4JVYFvgAC1vd1EJeCiHvdGPCWP/3tv8pN laptop-2026-12
 
+# Windows-11-Rechner (Passphrase-geschützt, wechselnde IP -> keine IP-Bindung)
+ssh-ed25519 AAAAC3NzaC1lZDI1NTE5AAAAIJFtztWzmA+dqgUkEPSbyDC5UlHTsdPF3XQiquf9e777 WIN-CERNMU9EDH0-2026-12
+
 # bigslut – nur von seiner festen IP
 from="141.147.3.23" ssh-ed25519 AAAAC3NzaC1lZDI1NTE5AAAAILyjUgrA7Un2/2E9pJpdpCjK5Ur+5FdreGoIXqn88AzN ubuntu@bigslut-2026-11
 
